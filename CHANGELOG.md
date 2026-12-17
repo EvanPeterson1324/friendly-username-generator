@@ -15,4 +15,5 @@
 - "kookaburra" is spelled correctly, and duplicate words no longer skew the odds.
 
 ### Added
+- A `nouns` option picks which nouns to use: `'animals'` (the default), `'foods'`, or `'nature'`.
 - The `Options` type is exported.
