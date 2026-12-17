@@ -3,6 +3,12 @@
 # Friendly Username Generator
 Tired of accidentally generating explicit usernames? Well fear no longer. This module will put your boss at ease by generating friendly usernames.
 
+> **Version 3.0.0 is not on npm yet.** This page describes 3.0.0, but `npm install friendly-username-generator` still installs 2.0.4, which has no `nouns` option and runs on older versions of Node ([2.0.4 docs](https://www.npmjs.com/package/friendly-username-generator/v/2.0.4)). To try 3.0.0 today, install it from GitHub:
+>
+> ```sh
+> npm install github:EvanPeterson1324/friendly-username-generator#v3.0.0
+> ```
+
 ### Installing
 ```sh
 npm install friendly-username-generator
