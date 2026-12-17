@@ -1,9 +1,11 @@
 name: Lint, build, and test
 
 on:
+  # Every pull request, so problems show up before merging.
+  pull_request:
+  # Every merge into main.
   push:
     branches: [main]
-  pull_request:
 
 jobs:
   test:

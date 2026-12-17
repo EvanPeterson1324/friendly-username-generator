@@ -20,7 +20,7 @@ dependencies over adding them.
 - `npm run lint` — lint
 
 `prepare` runs the build automatically on install, and `prepublishOnly` runs lint and tests before
-publish. CI (`.github/workflows/ci.yml`) runs lint, build, and tests on Node 22 and 24.
+publish. CI (`.github/workflows/lint-build-test.yml`) runs lint, build, and tests on Node 22 and 24.
 
 ## Architecture
 
