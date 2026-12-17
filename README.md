@@ -31,13 +31,17 @@ You may pass options to `generateUsername`
 
 ```js
 generateUsername({
-  nouns: 'animals',       // which nouns to pick from: 'animals', 'foods', or 'nature'. ('animals' by default)
+  nouns: 'animals',       // which nouns to pick from: 'animals', 'foods', 'nature', or a list of them. ('animals' by default)
   useHyphen: false,       // if false, a hyphen will NOT be used. (true by default)
   useRandomNumber: false  // if false, a random number will NOT be appended. (true by default)
 }); // --> "jollyotter"
 
 generateUsername({ nouns: 'foods' });  // --> "sunny-waffle381"
 generateUsername({ nouns: 'nature' }); // --> "gentle-meadow907"
+
+// Pass a list to pick from several sets at once. Every word is equally likely,
+// so bigger sets show up more often.
+generateUsername({ nouns: ['animals', 'foods'] });
 ```
 
 **Heads up:** turning off `useRandomNumber` makes duplicates much more likely. Without the number there are only 70,000 to 164,000 possible usernames, depending on the nouns, so you have a 50% chance of a repeat after generating just 300 to 500 of them. With the number, that takes 10,000 to 15,000.

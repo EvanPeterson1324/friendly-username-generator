@@ -26,8 +26,9 @@ publish. CI (`.github/workflows/ci.yml`) runs lint, build, and tests on Node 22 
 
 - `src/generateUsername.ts` — the entire public logic: composes a random adjective, an optional
   hyphen, a random noun, and an optional zero-padded 3-digit number, based on `Options` (`nouns`
-  defaults to `'animals'`; `useHyphen` and `useRandomNumber` default to true). An unknown `nouns`
-  value throws a `TypeError`.
+  defaults to `'animals'`; `useHyphen` and `useRandomNumber` default to true). `nouns` takes one set
+  name or a list of them; a list is merged into one pool, so larger sets are picked more often by
+  design. An unknown name or an empty list throws a `TypeError`.
 - `src/adjectives.ts` and the noun sets (`src/animals.ts`, `src/foods.ts`, `src/nature.ts`) — the word
   lists. These must stay free of anything explicit, offensive, or NSFW — that's the entire premise of
   the package. They are allowlists: a noun belongs only if it stays friendly next to every adjective,
