@@ -1,8 +1,10 @@
 import { adjectives } from './adjectives.ts'
 import { nounSets } from './nounSets.ts'
 
+type NounSetName = keyof typeof nounSets
+
 export type Options = {
-  nouns?: keyof typeof nounSets
+  nouns?: NounSetName | NounSetName[]
   useHyphen?: boolean
   useRandomNumber?: boolean
 }
@@ -13,12 +15,19 @@ const randomItem = (items: readonly string[]) => items[randomIntBelow(items.leng
 
 const randomThreeDigits = () => String(randomIntBelow(1000)).padStart(3, '0')
 
-export const generateUsername = ({ nouns = 'animals', useHyphen = true, useRandomNumber = true }: Options = {}) => {
-  if (!Object.hasOwn(nounSets, nouns)) {
-    throw new TypeError(`Unknown nouns "${nouns}". Choose one of: ${Object.keys(nounSets).join(', ')}`)
+const nounsIn = (setNames: NounSetName[]) => {
+  const allKnown = setNames.every(name => Object.hasOwn(nounSets, name))
+
+  if (setNames.length === 0 || !allKnown) {
+    throw new TypeError(`Invalid nouns "${setNames}". Choose one or more of: ${Object.keys(nounSets).join(', ')}`)
   }
 
-  const words = [randomItem(adjectives), randomItem(nounSets[nouns])].join(useHyphen ? '-' : '')
+  return setNames.flatMap(name => nounSets[name])
+}
+
+export const generateUsername = ({ nouns = 'animals', useHyphen = true, useRandomNumber = true }: Options = {}) => {
+  const nounPool = nounsIn([nouns].flat())
+  const words = [randomItem(adjectives), randomItem(nounPool)].join(useHyphen ? '-' : '')
   const number = useRandomNumber ? randomThreeDigits() : ''
 
   return words + number
