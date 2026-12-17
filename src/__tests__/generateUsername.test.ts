@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { afterEach, mock, test } from 'node:test'
 import { adjectives } from '../adjectives.ts'
 import { animals } from '../animals.ts'
-import { generateUsername } from '../generateUsername.ts'
+import { generateUsername, type Options } from '../generateUsername.ts'
 import { nounSets } from '../nounSets.ts'
 
 afterEach(() => mock.restoreAll())
@@ -22,9 +22,25 @@ for (const [name, nouns] of Object.entries(nounSets)) {
   })
 }
 
+test('picks from every listed set when given several', () => {
+  const options: Options = { nouns: ['animals', 'nature'], useRandomNumber: false }
+
+  mock.method(Math, 'random', () => 0)
+  assert.equal(generateUsername(options), `${adjectives.at(0)}-${animals.at(0)}`)
+
+  mock.method(Math, 'random', () => 0.999999)
+  assert.equal(generateUsername(options), `${adjectives.at(-1)}-${nounSets.nature.at(-1)}`)
+})
+
 test('rejects nouns it does not know', () => {
   // @ts-expect-error -- callers without type checking can pass anything
-  assert.throws(() => generateUsername({ nouns: 'robots' }), /Unknown nouns "robots"/)
+  assert.throws(() => generateUsername({ nouns: 'robots' }), /Invalid nouns "robots"/)
+  // @ts-expect-error -- same, inside a list
+  assert.throws(() => generateUsername({ nouns: ['animals', 'robots'] }), /Invalid nouns "animals,robots"/)
+})
+
+test('rejects an empty list of nouns', () => {
+  assert.throws(() => generateUsername({ nouns: [] }), /Invalid nouns ""/)
 })
 
 test('omits the hyphen when useHyphen is false', () => {
