@@ -36,8 +36,10 @@ generateUsername({
 }); // --> "jollyotter"
 ```
 
+**Heads up:** turning off `useRandomNumber` makes duplicates much more likely. Without the number there are only about 164,000 possible usernames, so you have a 50% chance of a repeat after generating roughly 480 of them. With the number, that takes roughly 15,000.
+
 ### Good to know
-- Usernames are random, not unique. There are about 164,000 adjective and animal pairs (164 million usernames with the number), so check new usernames against the ones you already have.
+- Usernames are random, not unique, so check new usernames against the ones you already have.
 - Zero dependencies! This module will use only native code.
 - Typescript!
 
