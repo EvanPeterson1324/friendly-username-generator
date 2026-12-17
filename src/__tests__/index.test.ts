@@ -1,7 +1,7 @@
-import { generateUsername } from '../../';
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import * as packageExports from '../index.ts'
 
-describe('exports test suite', () => {
-  it('should export a single function called generateUsername', () => {
-    expect(generateUsername).toEqual(expect.any(Function))
-  })
+test('exports only generateUsername', () => {
+  assert.deepEqual(Object.keys(packageExports), ['generateUsername'])
 })
