@@ -1,4 +1,4 @@
-name: CI
+name: Lint, build, and test
 
 on:
   push:
