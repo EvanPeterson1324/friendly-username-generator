@@ -1,7 +1,8 @@
 import { adjectives } from './adjectives.ts'
-import { animals } from './animals.ts'
+import { nounSets } from './nounSets.ts'
 
 export type Options = {
+  nouns?: keyof typeof nounSets
   useHyphen?: boolean
   useRandomNumber?: boolean
 }
@@ -12,8 +13,12 @@ const randomItem = (items: readonly string[]) => items[randomIntBelow(items.leng
 
 const randomThreeDigits = () => String(randomIntBelow(1000)).padStart(3, '0')
 
-export const generateUsername = ({ useHyphen = true, useRandomNumber = true }: Options = {}) => {
-  const words = [randomItem(adjectives), randomItem(animals)].join(useHyphen ? '-' : '')
+export const generateUsername = ({ nouns = 'animals', useHyphen = true, useRandomNumber = true }: Options = {}) => {
+  if (!Object.hasOwn(nounSets, nouns)) {
+    throw new TypeError(`Unknown nouns "${nouns}". Choose one of: ${Object.keys(nounSets).join(', ')}`)
+  }
+
+  const words = [randomItem(adjectives), randomItem(nounSets[nouns])].join(useHyphen ? '-' : '')
   const number = useRandomNumber ? randomThreeDigits() : ''
 
   return words + number
