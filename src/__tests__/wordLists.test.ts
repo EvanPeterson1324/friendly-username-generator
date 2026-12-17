@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { adjectives } from '../adjectives.ts'
-import { animals } from '../animals.ts'
+import { nounSets } from '../nounSets.ts'
 
-const wordLists = { adjectives, animals }
+const wordLists = { adjectives, ...nounSets }
 
 for (const [name, words] of Object.entries(wordLists)) {
   test(`${name} are lowercase letters only`, () => {

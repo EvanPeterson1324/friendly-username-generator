@@ -3,11 +3,28 @@ import { afterEach, mock, test } from 'node:test'
 import { adjectives } from '../adjectives.ts'
 import { animals } from '../animals.ts'
 import { generateUsername } from '../generateUsername.ts'
+import { nounSets } from '../nounSets.ts'
 
 afterEach(() => mock.restoreAll())
 
 test('generates adjective-animal### by default', () => {
+  const [, animal] = generateUsername({ useRandomNumber: false }).split('-')
+
   assert.match(generateUsername(), /^[a-z]+-[a-z]+\d{3}$/)
+  assert.ok(animals.includes(animal))
+})
+
+for (const [name, nouns] of Object.entries(nounSets)) {
+  test(`picks the noun from ${name} when asked to`, () => {
+    const [, noun] = generateUsername({ nouns: name as keyof typeof nounSets, useRandomNumber: false }).split('-')
+
+    assert.ok(nouns.includes(noun))
+  })
+}
+
+test('rejects nouns it does not know', () => {
+  // @ts-expect-error -- callers without type checking can pass anything
+  assert.throws(() => generateUsername({ nouns: 'robots' }), /Unknown nouns "robots"/)
 })
 
 test('omits the hyphen when useHyphen is false', () => {
