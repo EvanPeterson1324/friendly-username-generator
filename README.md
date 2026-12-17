@@ -22,7 +22,7 @@ const { generateUsername } = require('friendly-username-generator');
 ### Usage
 
 ```js
-// Structure: (adjective-animal<random 3-digit number>)
+// Structure: (adjective-noun<random 3-digit number>)
 generateUsername(); // --> "jolly-otter042"
 ```
 
@@ -31,12 +31,16 @@ You may pass options to `generateUsername`
 
 ```js
 generateUsername({
+  nouns: 'animals',       // which nouns to pick from: 'animals', 'foods', or 'nature'. ('animals' by default)
   useHyphen: false,       // if false, a hyphen will NOT be used. (true by default)
   useRandomNumber: false  // if false, a random number will NOT be appended. (true by default)
 }); // --> "jollyotter"
+
+generateUsername({ nouns: 'foods' });  // --> "sunny-waffle381"
+generateUsername({ nouns: 'nature' }); // --> "gentle-meadow907"
 ```
 
-**Heads up:** turning off `useRandomNumber` makes duplicates much more likely. Without the number there are only about 164,000 possible usernames, so you have a 50% chance of a repeat after generating roughly 480 of them. With the number, that takes roughly 15,000.
+**Heads up:** turning off `useRandomNumber` makes duplicates much more likely. Without the number there are only 70,000 to 164,000 possible usernames, depending on the nouns, so you have a 50% chance of a repeat after generating just 300 to 500 of them. With the number, that takes 10,000 to 15,000.
 
 ### Good to know
 - Usernames are random, not unique, so check new usernames against the ones you already have.
@@ -44,7 +48,7 @@ generateUsername({
 - Typescript!
 
 ### Contributing
-The word lists live in `src/adjectives.ts` and `src/animals.ts`. A word belongs there only if it stays friendly next to every word in the other list. See [CHANGELOG.md](CHANGELOG.md) for what changed between versions.
+The adjectives live in `src/adjectives.ts`, and each set of nouns has its own file, listed in `src/nounSets.ts`. A word belongs there only if it stays friendly next to every word it can be paired with. See [CHANGELOG.md](CHANGELOG.md) for what changed between versions.
 
 ### Enjoy the package?
 If you'd like to support me, [buy me a coffee!](https://www.buymeacoffee.com/ezmacnsteeze)
