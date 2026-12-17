@@ -13,8 +13,8 @@ const randomItem = (items: readonly string[]) => items[randomIntBelow(items.leng
 const randomThreeDigits = () => String(randomIntBelow(1000)).padStart(3, '0')
 
 export const generateUsername = ({ useHyphen = true, useRandomNumber = true }: Options = {}) => {
-  const separator = useHyphen ? '-' : ''
+  const words = [randomItem(adjectives), randomItem(animals)].join(useHyphen ? '-' : '')
   const number = useRandomNumber ? randomThreeDigits() : ''
 
-  return `${randomItem(adjectives)}${separator}${randomItem(animals)}${number}`
+  return words + number
 }
